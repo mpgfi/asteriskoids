@@ -256,6 +256,8 @@ _initSpeech();
 function speak(text) {
   if (!_synth || !_speechOn) return;
   _synth.cancel();
+  // Zarvox bends upward on . ! ? at low pitch; commas keep it flat
+  if (_speechVoice && /zarvox/i.test(_speechVoice.name)) text = text.replace(/[.!?]+/g, ',').replace(/,?\s*$/, ',');
   const u = new SpeechSynthesisUtterance(text);
   if (_speechVoice) u.voice = _speechVoice;
   u.pitch  = 0.00;
